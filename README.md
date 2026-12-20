@@ -61,6 +61,14 @@ Then open **Settings** and paste a Claude API key (from the Claude Console) to s
 
 Anyone can use the web version on an iPhone or Android phone, with nothing to install: open https://glimpse-ai-camera.vercel.app in Safari or Chrome, then tap **Share > Add to Home Screen** (iPhone) or **Install app** (Android). It then opens full screen from its own icon, like an installed app.
 
+On Android you can also install the real app: download it from https://taje-app-downloads.vercel.app, open the file and tap **Install**.
+
+## Expo Go on your own phones, with no computer running
+
+`.github/workflows/expo-go.yml` publishes the app to your Expo account on every push to `main`, for Android and iPhone. It needs one repository secret, `EXPO_TOKEN`, an access token made at expo.dev under **Account settings > Access tokens**. Until that secret exists, the workflow does nothing.
+
+After a run, open its summary on the **Actions** tab and scan the code for your phone with Expo Go (Android) or the Camera app (iPhone). Expo Go has to be signed in to the same Expo account, because since May 2026 it only opens your own projects.
+
 ## On an iPhone
 
 The app is built for iOS as well as Android (bundle id in `app.json`). There is no Mac needed for either route.
