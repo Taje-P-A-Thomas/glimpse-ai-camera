@@ -1,17 +1,22 @@
 {
   "expo": {
-    "name": "glimpse",
-    "slug": "glimpse",
+    "name": "Glimpse",
+    "slug": "glimpse-ai-camera",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
-    "userInterfaceStyle": "light",
+    "scheme": "glimpse",
+    "userInterfaceStyle": "dark",
+    "backgroundColor": "#09090E",
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "com.tajethomas.glimpse",
+      "infoPlist": { "ITSAppUsesNonExemptEncryption": false }
     },
     "android": {
+      "package": "com.tajethomas.glimpse",
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
+        "backgroundColor": "#FF6B8B",
         "foregroundImage": "./assets/android-icon-foreground.png",
         "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
@@ -19,7 +24,22 @@
       "predictiveBackGestureEnabled": false
     },
     "web": {
-      "favicon": "./assets/favicon.png"
-    }
+      "favicon": "./assets/favicon.png",
+      "output": "single",
+      "bundler": "metro",
+      "name": "Glimpse · AI camera concept",
+      "themeColor": "#09090E"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-font",
+      "expo-image",
+      "expo-asset",
+      "expo-secure-store",
+      ["expo-splash-screen", { "image": "./assets/splash-icon.png", "imageWidth": 160, "backgroundColor": "#09090E" }],
+      ["expo-camera", { "cameraPermission": "Glimpse uses the camera to scan receipts, menus and plants.", "recordAudioAndroid": false }],
+      ["expo-image-picker", { "photosPermission": "Glimpse lets you analyse photos from your library." }]
+    ],
+    "experiments": { "typedRoutes": true }
   }
 }

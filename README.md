@@ -1,0 +1,58 @@
+# Glimpse · AI camera (concept app)
+
+Point your phone at a **receipt, a menu or a plant** and Claude explains it: line items and bill splitting, translated dishes with dietary flags, or the plant's name, health and care guide. One React Native codebase for **Android, iPhone and web**.
+Concept project by **Taje Thomas**. Bundled sample photos (made-up businesses) work without an API key.
+
+| Home | Receipt | Menu | Plant |
+|---|---|---|---|
+| ![Home](docs/screenshots/01-home.png) | ![Receipt](docs/screenshots/02-receipt.png) | ![Menu](docs/screenshots/03-menu.png) | ![Plant](docs/screenshots/04-plant.png) |
+
+## Features
+- **Live camera** (expo-camera) with a frame guide per mode, torch, and a photo-library fallback
+- **Three AI modes**, each with its own JSON schema so results always render as clean cards:
+  - Receipt: merchant, category, line items, subtotal, tax, tip, total, and a **split-the-bill** stepper
+  - Menu: dishes translated to English with plain descriptions, spice level, dietary tags you can filter by, and a recommendation
+  - Plant: identification with confidence, health check, care guide (light, water, soil, temperature, humidity), pet safety
+- **Follow-up questions** about the same photo ("Which dishes are mild for kids?")
+- Scanning animation, haptics, history of recent scans with thumbnails, share and delete
+- **Samples** with pre-computed results so anyone can try it without a key
+
+## How it uses Claude
+- Official TypeScript SDK (`@anthropic-ai/sdk`) on the device, model `claude-opus-5-5`
+- Photo resized to 1280px JPEG (expo-image-manipulator) and sent as a base64 image block
+- **Structured outputs** (`output_config.format` with a JSON schema per mode) so the app never has to guess the shape of the answer
+- Low effort for fast replies, server-side refusal fallback turned on, refusals and errors turned into friendly messages
+- The API key is the user's own, entered in Settings and stored in the iOS Keychain / Android Keystore (expo-secure-store). A public release would move the call to a small backend so no key lives on the phone.
+
+## Tech
+| Layer | Choice |
+|---|---|
+| App | React Native 0.88, Expo SDK 58, TypeScript (strict) |
+| Navigation | Expo Router (stack with full-screen camera and modal settings) |
+| AI | Claude via @anthropic-ai/sdk, JSON-schema structured outputs, vision |
+| Native APIs | expo-camera, expo-image-picker, expo-image-manipulator, expo-secure-store, expo-haptics |
+| Storage | AsyncStorage (scan history), SecureStore (API key) |
+| Builds | GitHub Actions APK workflow, EAS profiles, static web export |
+
+## Architecture
+```
+Home ──► Scan (camera / library) ──► prepare(): resize + base64
+                                       │
+                                       ▼
+                     analyse(mode) ── Claude (image + mode prompt + JSON schema)
+                                       │  typed result
+                                       ▼
+                     Result: ReceiptView | MenuView | PlantView  ──► askAbout() follow-ups
+```
+
+## Run it
+```bash
+npm install
+npx expo start          # Expo Go on Android or iPhone
+npx expo start --web
+```
+Then open **Settings** and paste a Claude API key (from the Claude Console) to scan your own photos.
+
+## Installable builds
+- **Android APK**: `.github/workflows/android-apk.yml` builds one on every push to `main` (see the `latest-apk` release).
+- EAS: `npx eas-cli@latest build -p android --profile preview`, or `-p ios` with an Apple Developer account.

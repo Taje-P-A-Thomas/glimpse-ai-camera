@@ -1,0 +1,22 @@
+export const colors = {
+  bg: '#09090E',
+  surface: '#14141D',
+  surface2: '#1D1D2A',
+  border: '#2A2A3C',
+  text: '#F5F5FA',
+  textDim: '#A6A6BD',
+  textMuted: '#6C6C85',
+  accent: '#FF6B8B',
+  accent2: '#FFB547',
+  success: '#34D399',
+  danger: '#F87171',
+  warning: '#FBBF24',
+};
+
+export const brand: [string, string] = ['#FF6B8B', '#FFB547'];
+
+export const modes = {
+  receipt: { title: 'Receipt', verb: 'Scan a receipt', blurb: 'Items, totals and tax read out, with bill splitting.', icon: 'receipt', colors: ['#34D399', '#0EA5E9'] as [string, string] },
+  menu: { title: 'Menu', verb: 'Read a menu', blurb: 'Translate dishes, explain them and flag dietary needs.', icon: 'restaurant', colors: ['#FFB547', '#FF6B8B'] as [string, string] },
+  plant: { title: 'Plant', verb: 'Identify a plant', blurb: 'Name it, check its health and get care tips.', icon: 'leaf', colors: ['#A3E635', '#22C55E'] as [string, string] },
+} as const;
