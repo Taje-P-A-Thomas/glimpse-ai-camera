@@ -56,3 +56,33 @@ Then open **Settings** and paste a Claude API key (from the Claude Console) to s
 ## Installable builds
 - **Android APK**: `.github/workflows/android-apk.yml` builds one on every push to `main` (see the `latest-apk` release).
 - EAS: `npx eas-cli@latest build -p android --profile preview`, or `-p ios` with an Apple Developer account.
+
+## On an iPhone
+
+The app is built for iOS as well as Android (bundle id in `app.json`). There is no Mac needed for either route.
+
+**1. Free, for trying it out: Expo Go**
+
+1. Install **Expo Go** from the App Store on the iPhone.
+2. On a computer with Node.js, on the same Wi-Fi as the phone:
+   ```bash
+   npm ci
+   npx expo start
+   ```
+3. Scan the QR code with the iPhone camera. The app opens in Expo Go and runs while the computer is on.
+
+The camera works in Expo Go. Your own Claude API key goes in Settings, as on Android.
+
+**2. A real installable iPhone app: EAS Build**
+
+This needs a free Expo account and an Apple Developer Program membership (US$99 a year). Expo's free plan includes 15 iOS builds a month, built in Expo's cloud.
+
+```bash
+npm install -g eas-cli
+eas login
+eas init
+eas device:create        # register the iPhone for test installs
+eas build -p ios --profile preview
+```
+
+`eas build` asks you to sign in to your Apple developer account and creates the certificates. When the build finishes, open its link on the iPhone to install. For TestFlight or the App Store, use `--profile production` and then `eas submit -p ios`.
