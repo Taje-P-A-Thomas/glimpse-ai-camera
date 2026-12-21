@@ -10,6 +10,7 @@ import { useGlimpse } from '../lib/store';
 import { brand, colors, modes } from '../lib/theme';
 import type { Mode, Scan } from '../lib/types';
 import { scanTitle } from '../lib/titles';
+import { FadeIn } from '../components/Motion';
 
 export default function Home() {
   const router = useRouter();
@@ -46,10 +47,11 @@ export default function Home() {
           </Pressable>
         )}
 
-        {(Object.keys(modes) as Mode[]).map((m) => {
+        {(Object.keys(modes) as Mode[]).map((m, i) => {
           const meta = modes[m];
           return (
-            <Pressable key={m} onPress={() => router.push(`/scan/${m}`)} style={({ pressed }) => [styles.mode, pressed && { transform: [{ scale: 0.985 }] }]}>
+            <FadeIn key={m} index={i + 1}>
+            <Pressable onPress={() => router.push(`/scan/${m}`)} style={({ pressed }) => [styles.mode, pressed && { transform: [{ scale: 0.985 }] }]}>
               <LinearGradient colors={meta.colors} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={styles.modeIcon}>
                 <Ionicons name={meta.icon} size={28} color="#0B0B10" />
               </LinearGradient>
@@ -59,13 +61,15 @@ export default function Home() {
               </View>
               <Ionicons name="camera" size={22} color={colors.textDim} />
             </Pressable>
+            </FadeIn>
           );
         })}
 
         <Text style={styles.section}>Try a sample</Text>
         <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 12 }}>
-          {samples.map((s) => (
-            <Pressable key={s.id} onPress={() => openSample(s.id)} style={styles.sample}>
+          {samples.map((s, i) => (
+            <FadeIn key={s.id} index={i + 4} distance={0}>
+            <Pressable onPress={() => openSample(s.id)} style={styles.sample}>
               <Image source={s.image} style={styles.sampleImg} contentFit="cover" />
               <LinearGradient colors={['transparent', 'rgba(0,0,0,0.85)']} style={styles.sampleShade} />
               <View style={styles.sampleLabel}>
@@ -73,6 +77,7 @@ export default function Home() {
                 <Text style={styles.sampleText}>{s.title}</Text>
               </View>
             </Pressable>
+            </FadeIn>
           ))}
         </ScrollView>
 

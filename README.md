@@ -8,6 +8,7 @@ Concept project by **Taje Thomas**. Bundled sample photos (made-up businesses) w
 | ![Home](docs/screenshots/01-home.png) | ![Receipt](docs/screenshots/02-receipt.png) | ![Menu](docs/screenshots/03-menu.png) | ![Plant](docs/screenshots/04-plant.png) |
 
 ## Features
+- **Motion:** screens slide in, lists and cards ease in one after another, and buttons spring under your finger.
 - **Live camera** (expo-camera) with a frame guide per mode, torch, and a photo-library fallback
 - **Three AI modes**, each with its own JSON schema so results always render as clean cards:
   - Receipt: merchant, category, line items, subtotal, tax, tip, total, and a **split-the-bill** stepper
