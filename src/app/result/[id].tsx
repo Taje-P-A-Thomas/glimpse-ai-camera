@@ -72,9 +72,9 @@ export default function Result() {
     <KeyboardAvoidingView style={{ flex: 1, backgroundColor: colors.bg }} behavior="padding">
       <ScrollView contentContainerStyle={{ paddingBottom: insets.bottom + 30 }} keyboardShouldPersistTaps="handled">
         <View style={styles.hero}>
-          <Image source={sample ? sample.image : { uri: scan.imageUri }} style={StyleSheet.absoluteFill} contentFit="cover" blurRadius={24} />
+          <Image source={sample ? sample.image : { uri: scan.imageUri }} style={StyleSheet.absoluteFill} contentFit="cover" blurRadius={24} alt="Blurred backdrop of the photo" accessibilityLabel="Blurred backdrop of the photo" />
           <View style={[StyleSheet.absoluteFill, { backgroundColor: 'rgba(9,9,14,0.45)' }]} />
-          <Image source={sample ? sample.image : { uri: scan.imageUri }} style={styles.heroImg} contentFit="contain" />
+          <Image source={sample ? sample.image : { uri: scan.imageUri }} style={styles.heroImg} contentFit="contain" alt="The photo you scanned" accessibilityLabel="The photo you scanned" />
           <View style={[styles.top, { top: insets.top + 8 }]}>
             <Pressable onPress={() => (router.canGoBack() ? router.back() : router.replace('/'))} style={styles.round} accessibilityLabel="Back"><Ionicons name="chevron-back" size={24} color="#fff" /></Pressable>
             <View style={{ flexDirection: 'row', gap: 10 }}>
@@ -110,9 +110,9 @@ export default function Result() {
           )}
           {err ? <Text style={styles.err}>{err}</Text> : null}
           <View style={styles.askRow}>
-            <TextInput value={q} onChangeText={setQ} placeholder="Ask a question…" placeholderTextColor={colors.textMuted} style={styles.input} onSubmitEditing={() => ask(q)} returnKeyType="send" editable={!busy} />
+            <TextInput accessibilityLabel="Ask a question about this photo" value={q} onChangeText={setQ} placeholder="Ask a question…" placeholderTextColor={colors.textMuted} style={styles.input} onSubmitEditing={() => ask(q)} returnKeyType="send" editable={!busy} />
             <Pressable onPress={() => ask(q)} style={styles.send} disabled={busy} accessibilityLabel="Ask">
-              {busy ? <ActivityIndicator color="#fff" /> : <Ionicons name="arrow-up" size={22} color="#fff" />}
+              {busy ? <ActivityIndicator accessibilityLabel="Loading" color="#0B0B10" /> : <Ionicons name="arrow-up" size={22} color="#0B0B10" />}
             </Pressable>
           </View>
         </View>
@@ -136,7 +136,7 @@ const styles = StyleSheet.create({
   suggestChip: { borderWidth: 1, borderColor: colors.border, borderRadius: 14, paddingHorizontal: 14, paddingVertical: 10, alignSelf: 'flex-start' },
   suggestText: { color: colors.textDim, fontWeight: '600' },
   qBubble: { alignSelf: 'flex-end', backgroundColor: colors.accent, borderRadius: 18, borderBottomRightRadius: 6, paddingHorizontal: 14, paddingVertical: 10, maxWidth: '85%' },
-  qText: { color: '#fff', fontSize: 15 },
+  qText: { color: '#0B0B10', fontSize: 15, fontWeight: '600' },
   aBubble: { alignSelf: 'flex-start', backgroundColor: colors.surface2, borderRadius: 18, borderBottomLeftRadius: 6, paddingHorizontal: 14, paddingVertical: 10, marginTop: 6, maxWidth: '90%' },
   aText: { color: colors.text, fontSize: 15, lineHeight: 21 },
   err: { color: colors.danger, marginBottom: 10 },

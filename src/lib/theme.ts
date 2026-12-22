@@ -5,7 +5,7 @@ export const colors = {
   border: '#2A2A3C',
   text: '#F5F5FA',
   textDim: '#A6A6BD',
-  textMuted: '#6C6C85',
+  textMuted: '#85859D',
   accent: '#FF6B8B',
   accent2: '#FFB547',
   success: '#34D399',

@@ -83,7 +83,7 @@ export default function ScanScreen() {
   return (
     <View style={{ flex: 1, backgroundColor: '#000' }}>
       {photo ? (
-        <Image source={{ uri: photo }} style={StyleSheet.absoluteFill} contentFit="contain" />
+        <Image source={{ uri: photo }} style={StyleSheet.absoluteFill} contentFit="contain" alt="Your photo" accessibilityLabel="Your photo" />
       ) : camAllowed ? (
         <CameraView ref={cam} style={StyleSheet.absoluteFill} facing="back" enableTorch={torch} onCameraReady={() => setReady(true)} onMountError={() => setError('The camera is not available here. Pick a photo instead.')} />
       ) : (
@@ -115,7 +115,7 @@ export default function ScanScreen() {
             <LinearGradient colors={['transparent', meta.colors[0], 'transparent']} start={{ x: 0, y: 0 }} end={{ x: 0, y: 1 }} style={{ flex: 1 }} />
           </Animated.View>
           <View style={styles.thinking}>
-            <ActivityIndicator color={colors.text} />
+            <ActivityIndicator accessibilityLabel="Loading" color={colors.text} />
             <Text style={styles.thinkingText}>Claude is reading your {meta.title.toLowerCase()}…</Text>
           </View>
         </View>
@@ -136,7 +136,7 @@ export default function ScanScreen() {
           <Text style={styles.errorText}>{error}</Text>
           <View style={{ flexDirection: 'row', gap: 10, marginTop: 14 }}>
             <Pressable onPress={() => { setPhoto(null); setError(''); }} style={[styles.smallBtn, { flex: 1 }]}><Text style={styles.smallBtnText}>Try again</Text></Pressable>
-            {!apiKey && <Pressable onPress={() => router.replace('/settings')} style={[styles.smallBtn, { flex: 1, backgroundColor: colors.accent }]}><Text style={[styles.smallBtnText, { color: '#fff' }]}>Add API key</Text></Pressable>}
+            {!apiKey && <Pressable onPress={() => router.replace('/settings')} style={[styles.smallBtn, { flex: 1, backgroundColor: colors.accent }]}><Text style={[styles.smallBtnText, { color: '#0B0B10' }]}>Add API key</Text></Pressable>}
           </View>
         </View>
       ) : !photo && camAllowed ? (
@@ -157,7 +157,7 @@ const styles = StyleSheet.create({
   permTitle: { color: colors.text, fontSize: 22, fontWeight: '800', marginTop: 14 },
   permText: { color: colors.textDim, textAlign: 'center', marginTop: 8, lineHeight: 20, maxWidth: 340 },
   permBtn: { backgroundColor: colors.accent, borderRadius: 16, paddingVertical: 14, paddingHorizontal: 24, marginTop: 14, minWidth: 240, alignItems: 'center' },
-  permBtnText: { color: '#fff', fontWeight: '800', fontSize: 16 },
+  permBtnText: { color: '#0B0B10', fontWeight: '800', fontSize: 16 },
   frame: { maxHeight: '62%' },
   corner: { position: 'absolute', width: 36, height: 36, borderWidth: 4 },
   tl: { top: 0, left: 0, borderRightWidth: 0, borderBottomWidth: 0, borderTopLeftRadius: 18 },

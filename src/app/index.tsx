@@ -70,7 +70,7 @@ export default function Home() {
           {samples.map((s, i) => (
             <FadeIn key={s.id} index={i + 4} distance={0}>
             <Pressable onPress={() => openSample(s.id)} style={styles.sample}>
-              <Image source={s.image} style={styles.sampleImg} contentFit="cover" />
+              <Image source={s.image} style={styles.sampleImg} contentFit="cover" alt={`Sample photo: ${s.title}`} accessibilityLabel={`Sample photo: ${s.title}`} />
               <LinearGradient colors={['transparent', 'rgba(0,0,0,0.85)']} style={styles.sampleShade} />
               <View style={styles.sampleLabel}>
                 <Ionicons name={modes[s.mode].icon} size={14} color="#fff" />
@@ -86,7 +86,7 @@ export default function Home() {
           const sample = s.sample ? samples.find((x) => x.id === s.sample) : undefined;
           return (
             <Pressable key={s.id} onPress={() => router.push(`/result/${s.id}`)} style={({ pressed }) => [styles.row, pressed && { backgroundColor: colors.surface2 }]}>
-              <Image source={sample ? sample.image : { uri: s.imageUri }} style={styles.thumb} contentFit="cover" />
+              <Image source={sample ? sample.image : { uri: s.imageUri }} style={styles.thumb} contentFit="cover" alt="" accessibilityLabel={scanTitle(s)} />
               <View style={{ flex: 1, marginLeft: 12 }}>
                 <Text style={styles.rowTitle} numberOfLines={1}>{scanTitle(s)}</Text>
                 <Text style={styles.rowSub}>{modes[s.mode].title}{s.sample ? ' · sample' : ''} · {listLabel(s.createdAt)}</Text>

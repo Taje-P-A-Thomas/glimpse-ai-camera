@@ -40,6 +40,7 @@ export default function Settings() {
           <Text style={styles.body}>Glimpse sends your photos to Claude with your own API key. Create one in the Claude Console, then paste it here.</Text>
           <View style={styles.inputRow}>
             <TextInput
+              accessibilityLabel="Claude API key"
               value={value}
               onChangeText={setValue}
               placeholder="sk-ant-..."
@@ -49,12 +50,12 @@ export default function Settings() {
               autoCorrect={false}
               style={styles.input}
             />
-            <Pressable onPress={() => setShow((s) => !s)} hitSlop={10} accessibilityLabel={show ? 'Hide key' : 'Show key'}>
+            <Pressable style={{ minWidth: 32, minHeight: 32, alignItems: 'center', justifyContent: 'center' }} onPress={() => setShow((s) => !s)} hitSlop={10} accessibilityLabel={show ? 'Hide key' : 'Show key'}>
               <Ionicons name={show ? 'eye-off-outline' : 'eye-outline'} size={20} color={colors.textDim} />
             </Pressable>
           </View>
           <Pressable onPress={save} style={[styles.btn, !value.trim() && !apiKey && { opacity: 0.4 }]} disabled={state.busy || (!value.trim() && !apiKey)}>
-            {state.busy ? <ActivityIndicator color="#fff" /> : <Text style={styles.btnText}>{value.trim() || !apiKey ? 'Check & save' : 'Remove key'}</Text>}
+            {state.busy ? <ActivityIndicator accessibilityLabel="Loading" color="#0B0B10" /> : <Text style={styles.btnText}>{value.trim() || !apiKey ? 'Check & save' : 'Remove key'}</Text>}
           </Pressable>
           {state.ok ? <Text style={[styles.msg, { color: colors.success }]}>{state.ok}</Text> : null}
           {state.err ? <Text style={[styles.msg, { color: colors.danger }]}>{state.err}</Text> : null}
@@ -92,7 +93,7 @@ const styles = StyleSheet.create({
   inputRow: { flexDirection: 'row', alignItems: 'center', gap: 10, backgroundColor: colors.surface2, borderRadius: 14, paddingHorizontal: 14, marginTop: 14 },
   input: { flex: 1, color: colors.text, fontSize: 15, height: 48, ...(Platform.OS === 'web' ? ({ outlineStyle: 'none' } as object) : {}) },
   btn: { backgroundColor: colors.accent, borderRadius: 14, paddingVertical: 14, alignItems: 'center', marginTop: 12 },
-  btnText: { color: '#fff', fontWeight: '800', fontSize: 15 },
+  btnText: { color: '#0B0B10', fontWeight: '800', fontSize: 15 },
   msg: { marginTop: 10, fontWeight: '600' },
   foot: { color: colors.textMuted, fontSize: 12, textAlign: 'center' },
 });
