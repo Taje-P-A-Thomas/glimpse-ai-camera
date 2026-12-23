@@ -8,6 +8,7 @@ Concept project by **Taje Thomas**. Bundled sample photos (made-up businesses) w
 | ![Home](docs/screenshots/01-home.png) | ![Receipt](docs/screenshots/02-receipt.png) | ![Menu](docs/screenshots/03-menu.png) | ![Plant](docs/screenshots/04-plant.png) |
 
 ## Features
+- **Design:** Rounded lens style with a new aperture logo. New app icon, splash screen and web icon to match (Dec 2026).
 - **Motion:** screens slide in, lists and cards ease in one after another, and buttons spring under your finger.
 - **Accessibility:** every text colour meets WCAG AA contrast, every input, switch and photo has a label a screen reader can read, tap targets are at least 32 points, and no text is smaller than 11 points. Checked with axe-core on every screen of the test flow.
 - **Live camera** (expo-camera) with a frame guide per mode, torch, and a photo-library fallback

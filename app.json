@@ -11,7 +11,9 @@
     "ios": {
       "supportsTablet": true,
       "bundleIdentifier": "com.tajethomas.glimpse",
-      "infoPlist": { "ITSAppUsesNonExemptEncryption": false }
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false
+      }
     },
     "android": {
       "package": "com.tajethomas.glimpse",
@@ -27,7 +29,7 @@
       "favicon": "./assets/favicon.png",
       "output": "single",
       "bundler": "metro",
-      "name": "Glimpse · AI camera concept",
+      "name": "Glimpse \u00b7 AI camera concept",
       "themeColor": "#09090E"
     },
     "plugins": [
@@ -36,10 +38,30 @@
       "expo-image",
       "expo-asset",
       "expo-secure-store",
-      ["expo-splash-screen", { "image": "./assets/splash-icon.png", "imageWidth": 160, "backgroundColor": "#09090E" }],
-      ["expo-camera", { "cameraPermission": "Glimpse uses the camera to scan receipts, menus and plants.", "recordAudioAndroid": false }],
-      ["expo-image-picker", { "photosPermission": "Glimpse lets you analyse photos from your library." }]
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/splash-icon.png",
+          "imageWidth": 180,
+          "backgroundColor": "#09090E"
+        }
+      ],
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Glimpse uses the camera to scan receipts, menus and plants.",
+          "recordAudioAndroid": false
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Glimpse lets you analyse photos from your library."
+        }
+      ]
     ],
-    "experiments": { "typedRoutes": true }
+    "experiments": {
+      "typedRoutes": true
+    }
   }
 }

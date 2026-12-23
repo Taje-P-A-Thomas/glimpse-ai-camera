@@ -156,7 +156,7 @@ function Row({ k, v, bold }: { k: string; v: string; bold?: boolean }) {
 }
 
 const styles = StyleSheet.create({
-  card: { backgroundColor: colors.surface, borderRadius: 22, padding: 18, marginBottom: 12, borderWidth: 1, borderColor: colors.border },
+  card: { backgroundColor: colors.surface, borderRadius: 26, padding: 18, marginBottom: 12, borderWidth: 1, borderColor: colors.border },
   kicker: { color: colors.accent2, fontSize: 12, fontWeight: '800', textTransform: 'uppercase', letterSpacing: 0.8 },
   title: { color: colors.text, fontSize: 26, fontWeight: '900', marginTop: 4, letterSpacing: -0.5 },
   big: { color: colors.text, fontSize: 40, fontWeight: '900', marginTop: 10, letterSpacing: -1 },
@@ -172,20 +172,20 @@ const styles = StyleSheet.create({
   stepBtn: { width: 48, height: 48, borderRadius: 24, backgroundColor: colors.surface2, alignItems: 'center', justifyContent: 'center' },
   splitPeople: { color: colors.text, fontSize: 34, fontWeight: '900' },
   each: { color: colors.success, fontSize: 26, fontWeight: '900', textAlign: 'center', marginTop: 12 },
-  tip: { flexDirection: 'row', gap: 10, marginTop: 12, backgroundColor: 'rgba(255,181,71,0.08)', padding: 12, borderRadius: 14 },
+  tip: { flexDirection: 'row', gap: 10, marginTop: 12, backgroundColor: 'rgba(255,181,71,0.08)', padding: 12, borderRadius: 17 },
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginBottom: 12 },
-  chip: { paddingHorizontal: 12, paddingVertical: 7, borderRadius: 16, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.surface },
+  chip: { paddingHorizontal: 12, paddingVertical: 7, borderRadius: 19, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.surface },
   chipText: { color: colors.textDim, fontWeight: '700', fontSize: 13, textTransform: 'capitalize' },
   dish: { color: colors.text, fontSize: 17, fontWeight: '800' },
   original: { color: colors.textMuted, fontStyle: 'italic', marginTop: 2 },
   price: { color: colors.accent2, fontWeight: '900', fontSize: 16, marginLeft: 10 },
   spice: { fontSize: 14, marginRight: 2 },
-  tag: { borderWidth: 1, borderRadius: 10, paddingHorizontal: 8, paddingVertical: 3 },
+  tag: { borderWidth: 1, borderRadius: 12, paddingHorizontal: 8, paddingVertical: 3 },
   tagText: { fontSize: 12, fontWeight: '700', textTransform: 'capitalize' },
   conf: { height: 6, borderRadius: 3, backgroundColor: colors.surface2, marginTop: 12, overflow: 'hidden' },
   confFill: { height: 6, borderRadius: 3, backgroundColor: '#A3E635' },
   careRow: { flexDirection: 'row', gap: 12, paddingVertical: 8 },
-  careIcon: { width: 36, height: 36, borderRadius: 12, backgroundColor: 'rgba(163,230,53,0.12)', alignItems: 'center', justifyContent: 'center' },
+  careIcon: { width: 36, height: 36, borderRadius: 14, backgroundColor: 'rgba(163,230,53,0.12)', alignItems: 'center', justifyContent: 'center' },
   careLabel: { color: colors.text, fontWeight: '700' },
   careText: { color: colors.textDim, fontSize: 14, lineHeight: 20, marginTop: 2 },
 });

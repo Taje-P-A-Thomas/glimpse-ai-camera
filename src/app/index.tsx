@@ -11,6 +11,7 @@ import { brand, colors, modes } from '../lib/theme';
 import type { Mode, Scan } from '../lib/types';
 import { scanTitle } from '../lib/titles';
 import { FadeIn } from '../components/Motion';
+import { Image as RNImage } from 'react-native';
 
 export default function Home() {
   const router = useRouter();
@@ -28,9 +29,7 @@ export default function Home() {
       <ScrollView contentContainerStyle={styles.wrap}>
         <View style={styles.top}>
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
-            <LinearGradient colors={brand} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={styles.logo}>
-              <Ionicons name="scan" size={22} color="#fff" />
-            </LinearGradient>
+            <RNImage source={require('../../assets/logo.png')} style={styles.logo} accessibilityLabel="Glimpse logo" />
             <Text style={styles.brand}>Glimpse</Text>
           </View>
           <Pressable onPress={() => router.push('/settings')} style={styles.iconBtn} accessibilityLabel="Settings">
@@ -104,24 +103,24 @@ export default function Home() {
 const styles = StyleSheet.create({
   wrap: { padding: 20, paddingBottom: 40, maxWidth: 640, width: '100%', alignSelf: 'center' },
   top: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
-  logo: { width: 40, height: 40, borderRadius: 13, alignItems: 'center', justifyContent: 'center' },
+  logo: { width: 40, height: 40, borderRadius: 16, alignItems: 'center', justifyContent: 'center' },
   brand: { color: colors.text, fontSize: 22, fontWeight: '900', letterSpacing: -0.3 },
   iconBtn: { width: 42, height: 42, borderRadius: 21, backgroundColor: colors.surface, alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderColor: colors.border },
   h1: { color: colors.text, fontSize: 32, fontWeight: '900', letterSpacing: -0.8, marginTop: 22, marginBottom: 18, lineHeight: 38 },
-  keyBanner: { flexDirection: 'row', alignItems: 'center', gap: 10, backgroundColor: 'rgba(255,181,71,0.08)', borderColor: 'rgba(255,181,71,0.3)', borderWidth: 1, borderRadius: 18, padding: 14, marginBottom: 14 },
+  keyBanner: { flexDirection: 'row', alignItems: 'center', gap: 10, backgroundColor: 'rgba(255,181,71,0.08)', borderColor: 'rgba(255,181,71,0.3)', borderWidth: 1, borderRadius: 22, padding: 14, marginBottom: 14 },
   keyText: { color: colors.textDim, flex: 1, fontSize: 13, lineHeight: 18 },
-  mode: { flexDirection: 'row', alignItems: 'center', backgroundColor: colors.surface, borderRadius: 24, padding: 16, marginBottom: 12, borderWidth: 1, borderColor: colors.border },
-  modeIcon: { width: 56, height: 56, borderRadius: 18, alignItems: 'center', justifyContent: 'center' },
+  mode: { flexDirection: 'row', alignItems: 'center', backgroundColor: colors.surface, borderRadius: 29, padding: 16, marginBottom: 12, borderWidth: 1, borderColor: colors.border },
+  modeIcon: { width: 56, height: 56, borderRadius: 22, alignItems: 'center', justifyContent: 'center' },
   modeTitle: { color: colors.text, fontSize: 17, fontWeight: '800' },
   modeBlurb: { color: colors.textDim, fontSize: 13, marginTop: 3, lineHeight: 18 },
   section: { color: colors.textMuted, fontSize: 12, fontWeight: '700', textTransform: 'uppercase', letterSpacing: 1, marginTop: 22, marginBottom: 12 },
-  sample: { width: 150, height: 190, borderRadius: 20, overflow: 'hidden', backgroundColor: colors.surface },
+  sample: { width: 150, height: 190, borderRadius: 24, overflow: 'hidden', backgroundColor: colors.surface },
   sampleImg: { width: '100%', height: '100%' },
   sampleShade: { position: 'absolute', left: 0, right: 0, bottom: 0, height: 90 },
   sampleLabel: { position: 'absolute', left: 12, bottom: 12, flexDirection: 'row', alignItems: 'center', gap: 6 },
   sampleText: { color: '#fff', fontWeight: '700', fontSize: 14 },
-  row: { flexDirection: 'row', alignItems: 'center', padding: 8, borderRadius: 16 },
-  thumb: { width: 52, height: 52, borderRadius: 12, backgroundColor: colors.surface2 },
+  row: { flexDirection: 'row', alignItems: 'center', padding: 8, borderRadius: 19 },
+  thumb: { width: 52, height: 52, borderRadius: 14, backgroundColor: colors.surface2 },
   rowTitle: { color: colors.text, fontWeight: '700', fontSize: 15 },
   rowSub: { color: colors.textMuted, fontSize: 12, marginTop: 2 },
   foot: { color: colors.textMuted, fontSize: 12, textAlign: 'center', marginTop: 28 },
