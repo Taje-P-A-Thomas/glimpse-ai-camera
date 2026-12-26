@@ -10,9 +10,11 @@ import { ActivityIndicator, Animated, Easing, Platform, Pressable, StyleSheet, T
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { analyse, friendlyError } from '../../lib/claude';
 import { prepare } from '../../lib/image';
+import { analyseHosted, HostedError, hostedAvailable } from '../../lib/hosted';
+import { sampleResults, samples } from '../../lib/demo';
 import { useGlimpse } from '../../lib/store';
 import { brand, colors, modes } from '../../lib/theme';
-import type { Mode } from '../../lib/types';
+import type { Mode, Scan } from '../../lib/types';
 
 const HINTS: Record<Mode, string> = {
   receipt: 'Fit the whole receipt inside the frame',
@@ -33,6 +35,7 @@ export default function ScanScreen() {
   const [ready, setReady] = useState(false);
   const [photo, setPhoto] = useState<string | null>(null);
   const [error, setError] = useState('');
+  const [fallback, setFallback] = useState(false);
   const sweep = useRef(new Animated.Value(0)).current;
 
   useEffect(() => {
@@ -45,20 +48,32 @@ export default function ScanScreen() {
   const run = async (uri: string, width?: number) => {
     setPhoto(uri);
     setError('');
-    if (!apiKey) {
+    setFallback(false);
+    if (!apiKey && !hostedAvailable) {
       setError('Add your Claude API key in Settings to analyse your own photos. You can also try the samples on the home screen.');
       return;
     }
     try {
-      const img = await prepare(uri, width);
-      const result = await analyse(apiKey, mode, img.base64, img.mediaType);
+      // Without a key (web only), a smaller photo goes to Glimpse's own endpoint for a real scan.
+      const img = apiKey ? await prepare(uri, width) : await prepare(uri, width, 1024, 0.7);
+      const result = apiKey ? await analyse(apiKey, mode, img.base64, img.mediaType) : (await analyseHosted(mode, img.base64, img.mediaType)).result;
       const id = 's' + Date.now().toString(36);
       addScan({ id, mode, imageUri: img.thumb, createdAt: Date.now(), result, followUps: [] }, { base64: img.base64, mediaType: img.mediaType });
       Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {});
       router.replace(`/result/${id}`);
     } catch (e) {
-      setError(friendlyError(e));
+      if (e instanceof HostedError) {
+        setError(e.message);
+        setFallback(e.kind !== 'failed' || e.message.includes('sample'));
+      } else setError(friendlyError(e));
     }
+  };
+
+  const openSample = () => {
+    const sample = samples.find((x) => x.mode === mode) ?? samples[0];
+    const scan: Scan = { id: `${sample.id}-${Date.now().toString(36)}`, mode: sample.mode, imageUri: '', sample: sample.id, createdAt: Date.now(), result: sampleResults[sample.id], followUps: [] };
+    addScan(scan);
+    router.replace(`/result/${scan.id}`);
   };
 
   const shoot = async () => {
@@ -136,7 +151,11 @@ export default function ScanScreen() {
           <Text style={styles.errorText}>{error}</Text>
           <View style={{ flexDirection: 'row', gap: 10, marginTop: 14 }}>
             <Pressable onPress={() => { setPhoto(null); setError(''); }} style={[styles.smallBtn, { flex: 1 }]}><Text style={styles.smallBtnText}>Try again</Text></Pressable>
-            {!apiKey && <Pressable onPress={() => router.replace('/settings')} style={[styles.smallBtn, { flex: 1, backgroundColor: colors.accent }]}><Text style={[styles.smallBtnText, { color: '#0B0B10' }]}>Add API key</Text></Pressable>}
+            {fallback ? (
+              <Pressable onPress={openSample} accessibilityRole="button" style={[styles.smallBtn, { flex: 1, backgroundColor: colors.accent }]}><Text style={[styles.smallBtnText, { color: '#0B0B10' }]}>See a sample</Text></Pressable>
+            ) : !apiKey && !hostedAvailable ? (
+              <Pressable onPress={() => router.replace('/settings')} accessibilityRole="button" style={[styles.smallBtn, { flex: 1, backgroundColor: colors.accent }]}><Text style={[styles.smallBtnText, { color: '#0B0B10' }]}>Add API key</Text></Pressable>
+            ) : null}
           </View>
         </View>
       ) : !photo && camAllowed ? (
@@ -177,6 +196,6 @@ const styles = StyleSheet.create({
   thinkingText: { color: colors.text, fontWeight: '700' },
   errorCard: { position: 'absolute', left: 16, right: 16, backgroundColor: colors.surface, borderRadius: 26, padding: 18, borderWidth: 1, borderColor: colors.border, maxWidth: 520, alignSelf: 'center' },
   errorText: { color: colors.text, lineHeight: 21 },
-  smallBtn: { backgroundColor: colors.surface2, borderRadius: 17, paddingVertical: 12, alignItems: 'center' },
+  smallBtn: { backgroundColor: colors.surface2, borderRadius: 17, paddingVertical: 12, minHeight: 44, justifyContent: 'center', alignItems: 'center' },
   smallBtnText: { color: colors.text, fontWeight: '800' },
 });

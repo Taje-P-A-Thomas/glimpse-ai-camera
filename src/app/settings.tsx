@@ -50,7 +50,7 @@ export default function Settings() {
               autoCorrect={false}
               style={styles.input}
             />
-            <Pressable style={{ minWidth: 32, minHeight: 32, alignItems: 'center', justifyContent: 'center' }} onPress={() => setShow((s) => !s)} hitSlop={10} accessibilityLabel={show ? 'Hide key' : 'Show key'}>
+            <Pressable style={{ minWidth: 44, minHeight: 44, alignItems: 'center', justifyContent: 'center' }} onPress={() => setShow((s) => !s)} hitSlop={10} accessibilityLabel={show ? 'Hide key' : 'Show key'}>
               <Ionicons name={show ? 'eye-off-outline' : 'eye-outline'} size={20} color={colors.textDim} />
             </Pressable>
           </View>

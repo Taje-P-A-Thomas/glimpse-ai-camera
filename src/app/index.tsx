@@ -5,6 +5,7 @@ import { useRouter } from 'expo-router';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { sampleResults, samples } from '../lib/demo';
+import { HOSTED_PER_DAY, hostedAvailable } from '../lib/hosted';
 import { listLabel } from '../lib/format';
 import { useGlimpse } from '../lib/store';
 import { brand, colors, modes } from '../lib/theme';
@@ -41,7 +42,7 @@ export default function Home() {
         {!apiKey && (
           <Pressable onPress={() => router.push('/settings')} style={styles.keyBanner}>
             <Ionicons name="key-outline" size={20} color={colors.accent2} />
-            <Text style={styles.keyText}>Add your Claude API key to scan your own photos. The samples below work without one.</Text>
+            <Text style={styles.keyText}>{hostedAvailable ? `Scan your own photos here: ${HOSTED_PER_DAY} free scans a day, no key needed. Add your Claude API key for unlimited scans.` : 'Add your Claude API key to scan your own photos. The samples below work without one.'}</Text>
             <Ionicons name="chevron-forward" size={18} color={colors.textMuted} />
           </Pressable>
         )}
