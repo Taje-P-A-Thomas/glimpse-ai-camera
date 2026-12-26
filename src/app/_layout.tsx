@@ -9,7 +9,13 @@ export default function RootLayout() {
     <SafeAreaProvider>
       <GlimpseProvider>
         <StatusBar style="light" />
-        <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.bg }, animation: 'slide_from_right' }}>
+        <Stack
+          screenOptions={{
+            headerShown: false,
+            contentStyle: { backgroundColor: colors.bg },
+            animation: 'slide_from_right',
+          }}
+        >
           <Stack.Screen name="index" />
           <Stack.Screen name="scan/[mode]" options={{ animation: 'fade', presentation: 'fullScreenModal' }} />
           <Stack.Screen name="result/[id]" />

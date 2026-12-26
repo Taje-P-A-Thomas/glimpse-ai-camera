@@ -42,7 +42,9 @@ export function GlimpseProvider({ children }: { children: ReactNode }) {
         const [raw, key] = await Promise.all([AsyncStorage.getItem(KEY), secure.get(API_KEY)]);
         if (raw) setScans(JSON.parse(raw).scans || []);
         if (key) setApiKey(key);
-      } catch { /* fresh start */ }
+      } catch {
+        /* fresh start */
+      }
       setReady(true);
     })();
   }, []);
@@ -73,9 +75,14 @@ export function GlimpseProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const imageFor = useCallback((id: string) => images.current.get(id), []);
-  const rememberImage = useCallback((id: string, img: { base64: string; mediaType: 'image/jpeg' | 'image/png' }) => { images.current.set(id, img); }, []);
+  const rememberImage = useCallback((id: string, img: { base64: string; mediaType: 'image/jpeg' | 'image/png' }) => {
+    images.current.set(id, img);
+  }, []);
 
-  const value = useMemo(() => ({ ready, apiKey, saveApiKey, scans, addScan, addFollowUp, removeScan, imageFor, rememberImage }), [ready, apiKey, saveApiKey, scans, addScan, addFollowUp, removeScan, imageFor, rememberImage]);
+  const value = useMemo(
+    () => ({ ready, apiKey, saveApiKey, scans, addScan, addFollowUp, removeScan, imageFor, rememberImage }),
+    [ready, apiKey, saveApiKey, scans, addScan, addFollowUp, removeScan, imageFor, rememberImage],
+  );
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }
 

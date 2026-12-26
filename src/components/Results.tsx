@@ -10,7 +10,10 @@ const money = (cur: string, n: number) => `${cur.length <= 2 ? cur : cur + ' '}$
 export function ReceiptView({ r }: { r: ReceiptResult }) {
   const [people, setPeople] = useState(2);
   const each = r.total / people;
-  const step = (d: number) => { Haptics.selectionAsync().catch(() => {}); setPeople((p) => Math.min(12, Math.max(1, p + d))); };
+  const step = (d: number) => {
+    Haptics.selectionAsync().catch(() => {});
+    setPeople((p) => Math.min(12, Math.max(1, p + d)));
+  };
   return (
     <>
       <View style={styles.card}>
@@ -38,20 +41,35 @@ export function ReceiptView({ r }: { r: ReceiptResult }) {
       <View style={styles.card}>
         <Text style={styles.cardTitle}>Split the bill</Text>
         <View style={styles.splitRow}>
-          <Pressable onPress={() => step(-1)} style={styles.stepBtn} accessibilityLabel="Fewer people"><Ionicons name="remove" size={22} color={colors.text} /></Pressable>
+          <Pressable onPress={() => step(-1)} style={styles.stepBtn} accessibilityLabel="Fewer people">
+            <Ionicons name="remove" size={22} color={colors.text} />
+          </Pressable>
           <View style={{ alignItems: 'center' }}>
             <Text style={styles.splitPeople}>{people}</Text>
             <Text style={styles.dim}>{people === 1 ? 'person' : 'people'}</Text>
           </View>
-          <Pressable onPress={() => step(1)} style={styles.stepBtn} accessibilityLabel="More people"><Ionicons name="add" size={22} color={colors.text} /></Pressable>
+          <Pressable onPress={() => step(1)} style={styles.stepBtn} accessibilityLabel="More people">
+            <Ionicons name="add" size={22} color={colors.text} />
+          </Pressable>
         </View>
-        <Text style={styles.each}>{money(r.currency, each)} <Text style={styles.dim}>each</Text></Text>
+        <Text style={styles.each}>
+          {money(r.currency, each)} <Text style={styles.dim}>each</Text>
+        </Text>
       </View>
     </>
   );
 }
 
-const TAG_COLORS: Record<string, string> = { vegetarian: '#34D399', vegan: '#22C55E', 'gluten-free': '#FBBF24', 'contains nuts': '#F87171', seafood: '#38BDF8', dairy: '#E5E7EB', pork: '#FB7185', 'chef pick': '#FFB547' };
+const TAG_COLORS: Record<string, string> = {
+  vegetarian: '#34D399',
+  vegan: '#22C55E',
+  'gluten-free': '#FBBF24',
+  'contains nuts': '#F87171',
+  seafood: '#38BDF8',
+  dairy: '#E5E7EB',
+  pork: '#FB7185',
+  'chef pick': '#FFB547',
+};
 
 export function MenuView({ r }: { r: MenuResult }) {
   const [filter, setFilter] = useState<string | null>(null);
@@ -60,7 +78,9 @@ export function MenuView({ r }: { r: MenuResult }) {
   return (
     <>
       <View style={styles.card}>
-        <Text style={styles.kicker}>{r.cuisine} · translated from {r.language}</Text>
+        <Text style={styles.kicker}>
+          {r.cuisine} · translated from {r.language}
+        </Text>
         <Text style={styles.title}>{r.restaurant || 'Menu'}</Text>
         <View style={styles.tip}>
           <Ionicons name="sparkles" size={16} color={colors.accent2} />
@@ -70,7 +90,14 @@ export function MenuView({ r }: { r: MenuResult }) {
       {tags.length > 0 && (
         <View style={styles.chips}>
           {tags.map((t) => (
-            <Pressable key={t} onPress={() => setFilter(filter === t ? null : t)} style={[styles.chip, filter === t && { backgroundColor: TAG_COLORS[t] || colors.accent, borderColor: 'transparent' }]}>
+            <Pressable
+              key={t}
+              onPress={() => setFilter(filter === t ? null : t)}
+              style={[
+                styles.chip,
+                filter === t && { backgroundColor: TAG_COLORS[t] || colors.accent, borderColor: 'transparent' },
+              ]}
+            >
               <Text style={[styles.chipText, filter === t && { color: '#0B0B10' }]}>{t}</Text>
             </Pressable>
           ))}
@@ -102,9 +129,14 @@ export function MenuView({ r }: { r: MenuResult }) {
 
 export function PlantView({ r }: { r: PlantResult }) {
   const status = r.health.status;
-  const statusColor = status === 'healthy' ? colors.success : status === 'needs attention' ? colors.warning : colors.danger;
+  const statusColor =
+    status === 'healthy' ? colors.success : status === 'needs attention' ? colors.warning : colors.danger;
   const care: [keyof PlantResult['care'], keyof typeof Ionicons.glyphMap, string][] = [
-    ['light', 'sunny', 'Light'], ['water', 'water', 'Water'], ['soil', 'layers', 'Soil'], ['temperature', 'thermometer', 'Temperature'], ['humidity', 'cloud', 'Humidity'],
+    ['light', 'sunny', 'Light'],
+    ['water', 'water', 'Water'],
+    ['soil', 'layers', 'Soil'],
+    ['temperature', 'thermometer', 'Temperature'],
+    ['humidity', 'cloud', 'Humidity'],
   ];
   return (
     <>
@@ -112,13 +144,17 @@ export function PlantView({ r }: { r: PlantResult }) {
         <Text style={styles.kicker}>{Math.round(r.confidence * 100)}% match</Text>
         <Text style={styles.title}>{r.common_name}</Text>
         <Text style={[styles.dim, { fontStyle: 'italic' }]}>{r.scientific_name}</Text>
-        <View style={styles.conf}><View style={[styles.confFill, { width: `${Math.round(r.confidence * 100)}%` }]} /></View>
+        <View style={styles.conf}>
+          <View style={[styles.confFill, { width: `${Math.round(r.confidence * 100)}%` }]} />
+        </View>
         <Text style={styles.body}>{r.summary}</Text>
       </View>
       <View style={[styles.card, { borderColor: statusColor + '55' }]}>
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
           <Ionicons name={status === 'healthy' ? 'heart' : 'medkit'} size={18} color={statusColor} />
-          <Text style={[styles.cardTitle, { color: statusColor, marginBottom: 0, textTransform: 'capitalize' }]}>{status}</Text>
+          <Text style={[styles.cardTitle, { color: statusColor, marginBottom: 0, textTransform: 'capitalize' }]}>
+            {status}
+          </Text>
         </View>
         <Text style={styles.body}>{r.health.notes}</Text>
       </View>
@@ -126,7 +162,9 @@ export function PlantView({ r }: { r: PlantResult }) {
         <Text style={styles.cardTitle}>Care guide</Text>
         {care.map(([k, icon, label]) => (
           <View key={k} style={styles.careRow}>
-            <View style={styles.careIcon}><Ionicons name={icon} size={18} color="#A3E635" /></View>
+            <View style={styles.careIcon}>
+              <Ionicons name={icon} size={18} color="#A3E635" />
+            </View>
             <View style={{ flex: 1 }}>
               <Text style={styles.careLabel}>{label}</Text>
               <Text style={styles.careText}>{r.care[k]}</Text>
@@ -136,7 +174,11 @@ export function PlantView({ r }: { r: PlantResult }) {
       </View>
       <View style={[styles.card, { flexDirection: 'row', gap: 10, alignItems: 'center' }]}>
         <Ionicons name="paw" size={20} color={r.toxic_to_pets ? colors.danger : colors.success} />
-        <Text style={[styles.body, { marginTop: 0, flex: 1 }]}>{r.toxic_to_pets ? 'Toxic to cats and dogs if chewed. Keep it out of reach.' : 'Generally considered safe around cats and dogs.'}</Text>
+        <Text style={[styles.body, { marginTop: 0, flex: 1 }]}>
+          {r.toxic_to_pets
+            ? 'Toxic to cats and dogs if chewed. Keep it out of reach.'
+            : 'Generally considered safe around cats and dogs.'}
+        </Text>
       </View>
       <View style={styles.card}>
         <Text style={styles.cardTitle}>Did you know?</Text>
@@ -156,7 +198,14 @@ function Row({ k, v, bold }: { k: string; v: string; bold?: boolean }) {
 }
 
 const styles = StyleSheet.create({
-  card: { backgroundColor: colors.surface, borderRadius: 26, padding: 18, marginBottom: 12, borderWidth: 1, borderColor: colors.border },
+  card: {
+    backgroundColor: colors.surface,
+    borderRadius: 26,
+    padding: 18,
+    marginBottom: 12,
+    borderWidth: 1,
+    borderColor: colors.border,
+  },
   kicker: { color: colors.accent2, fontSize: 12, fontWeight: '800', textTransform: 'uppercase', letterSpacing: 0.8 },
   title: { color: colors.text, fontSize: 26, fontWeight: '900', marginTop: 4, letterSpacing: -0.5 },
   big: { color: colors.text, fontSize: 40, fontWeight: '900', marginTop: 10, letterSpacing: -1 },
@@ -169,12 +218,33 @@ const styles = StyleSheet.create({
   linePrice: { color: colors.text, fontWeight: '700' },
   sep: { height: StyleSheet.hairlineWidth, backgroundColor: colors.border, marginVertical: 8 },
   splitRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginTop: 6 },
-  stepBtn: { width: 48, height: 48, borderRadius: 24, backgroundColor: colors.surface2, alignItems: 'center', justifyContent: 'center' },
+  stepBtn: {
+    width: 48,
+    height: 48,
+    borderRadius: 24,
+    backgroundColor: colors.surface2,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
   splitPeople: { color: colors.text, fontSize: 34, fontWeight: '900' },
   each: { color: colors.success, fontSize: 26, fontWeight: '900', textAlign: 'center', marginTop: 12 },
-  tip: { flexDirection: 'row', gap: 10, marginTop: 12, backgroundColor: 'rgba(255,181,71,0.08)', padding: 12, borderRadius: 17 },
+  tip: {
+    flexDirection: 'row',
+    gap: 10,
+    marginTop: 12,
+    backgroundColor: 'rgba(255,181,71,0.08)',
+    padding: 12,
+    borderRadius: 17,
+  },
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginBottom: 12 },
-  chip: { paddingHorizontal: 12, paddingVertical: 7, borderRadius: 19, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.surface },
+  chip: {
+    paddingHorizontal: 12,
+    paddingVertical: 7,
+    borderRadius: 19,
+    borderWidth: 1,
+    borderColor: colors.border,
+    backgroundColor: colors.surface,
+  },
   chipText: { color: colors.textDim, fontWeight: '700', fontSize: 13, textTransform: 'capitalize' },
   dish: { color: colors.text, fontSize: 17, fontWeight: '800' },
   original: { color: colors.textMuted, fontStyle: 'italic', marginTop: 2 },
@@ -185,7 +255,14 @@ const styles = StyleSheet.create({
   conf: { height: 6, borderRadius: 3, backgroundColor: colors.surface2, marginTop: 12, overflow: 'hidden' },
   confFill: { height: 6, borderRadius: 3, backgroundColor: '#A3E635' },
   careRow: { flexDirection: 'row', gap: 12, paddingVertical: 8 },
-  careIcon: { width: 36, height: 36, borderRadius: 14, backgroundColor: 'rgba(163,230,53,0.12)', alignItems: 'center', justifyContent: 'center' },
+  careIcon: {
+    width: 36,
+    height: 36,
+    borderRadius: 14,
+    backgroundColor: 'rgba(163,230,53,0.12)',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
   careLabel: { color: colors.text, fontWeight: '700' },
   careText: { color: colors.textDim, fontSize: 14, lineHeight: 20, marginTop: 2 },
 });

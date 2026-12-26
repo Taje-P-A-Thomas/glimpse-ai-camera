@@ -15,7 +15,9 @@ const day = () => new Date().toISOString().slice(0, 10);
 let counts = { day: day(), total: 0, ip: new Map() };
 
 function ipOf(req) {
-  const fwd = String(req.headers['x-forwarded-for'] || '').split(',')[0].trim();
+  const fwd = String(req.headers['x-forwarded-for'] || '')
+    .split(',')[0]
+    .trim();
   return fwd || String(req.headers['x-real-ip'] || '') || 'unknown';
 }
 
@@ -40,9 +42,14 @@ module.exports = async (req, res) => {
   if (!process.env.ANTHROPIC_API_KEY) return res.status(503).json({ error: 'unavailable' });
 
   let body = req.body;
-  try { if (typeof body === 'string') body = JSON.parse(body || '{}'); } catch { body = {}; }
+  try {
+    if (typeof body === 'string') body = JSON.parse(body || '{}');
+  } catch {
+    body = {};
+  }
   const { mode, image, mediaType } = body || {};
-  if (!MODES.has(mode) || typeof image !== 'string' || !/^[A-Za-z0-9+/=]+$/.test(image.slice(0, 200))) return res.status(400).json({ error: 'bad request' });
+  if (!MODES.has(mode) || typeof image !== 'string' || !/^[A-Za-z0-9+/=]+$/.test(image.slice(0, 200)))
+    return res.status(400).json({ error: 'bad request' });
   if (image.length > MAX_BASE64) return res.status(413).json({ error: 'too big' });
   const media = mediaType === 'image/png' ? 'image/png' : 'image/jpeg';
 
@@ -58,14 +65,25 @@ module.exports = async (req, res) => {
       betas: ['server-side-fallback-2026-07-01'],
       fallbacks: 'default',
       output_config: { effort: 'low', format: { type: 'json_schema', schema: spec.schemas[mode] } },
-      messages: [{ role: 'user', content: [
-        { type: 'image', source: { type: 'base64', media_type: media, data: image } },
-        { type: 'text', text: spec.prompts[mode] },
-      ] }],
+      messages: [
+        {
+          role: 'user',
+          content: [
+            { type: 'image', source: { type: 'base64', media_type: media, data: image } },
+            { type: 'text', text: spec.prompts[mode] },
+          ],
+        },
+      ],
     });
-    if (msg.stop_reason === 'refusal') { giveBack(ip); return res.status(422).json({ error: 'refused' }); }
+    if (msg.stop_reason === 'refusal') {
+      giveBack(ip);
+      return res.status(422).json({ error: 'refused' });
+    }
     const text = msg.content.find((b) => b.type === 'text');
-    if (!text) { giveBack(ip); return res.status(502).json({ error: 'empty' }); }
+    if (!text) {
+      giveBack(ip);
+      return res.status(502).json({ error: 'empty' });
+    }
     return res.status(200).json({ result: JSON.parse(text.text), remaining: left });
   } catch (e) {
     giveBack(ip);
@@ -73,4 +91,3 @@ module.exports = async (req, res) => {
     return res.status(status).json({ error: status === 429 ? 'busy' : 'failed' });
   }
 };
-

@@ -51,7 +51,14 @@ export async function analyse(apiKey: string, mode: Mode, base64: string, mediaT
 }
 
 /** A plain-text follow-up question about the same photo. */
-export async function askAbout(apiKey: string, mode: Mode, base64: string, mediaType: 'image/jpeg' | 'image/png', context: string, question: string) {
+export async function askAbout(
+  apiKey: string,
+  mode: Mode,
+  base64: string,
+  mediaType: 'image/jpeg' | 'image/png',
+  context: string,
+  question: string,
+) {
   const msg = await client(apiKey).beta.messages.create({
     model: MODEL,
     max_tokens: 4000,
