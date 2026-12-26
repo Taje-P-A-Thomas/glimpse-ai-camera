@@ -1,5 +1,7 @@
 # Glimpse · AI camera (concept app)
 
+![CI](https://github.com/Taje-P-A-Thomas/glimpse-ai-camera/actions/workflows/ci.yml/badge.svg)
+
 Point your phone at a **receipt, a menu or a plant** and Claude explains it: line items and bill splitting, translated dishes with dietary flags, or the plant's name, health and care guide. One React Native codebase for **Android, iPhone and web**.
 Concept project by **Taje Thomas**. Bundled sample photos (made-up businesses) work without an API key.
 
@@ -104,3 +106,7 @@ eas build -p ios --profile preview
 ```
 
 `eas build` asks you to sign in to your Apple developer account and creates the certificates. When the build finishes, open its link on the iPhone to install. For TestFlight or the App Store, use `--profile production` and then `eas submit -p ios`.
+
+## Checks
+`npm test` runs the unit tests, `npm run lint` and `npm run format:check` run ESLint and Prettier, and `npm run typecheck` runs TypeScript.
+GitHub Actions runs all four on every push to main (the CI badge above).
