@@ -1,6 +1,7 @@
 {
   "name": "glimpse-ai-camera",
   "version": "1.0.0",
+  "license": "UNLICENSED",
   "main": "expo-router/entry",
   "dependencies": {
     "@anthropic-ai/sdk": "^1.23.0",
