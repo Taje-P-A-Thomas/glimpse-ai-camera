@@ -13,6 +13,20 @@ export const colors = {
   warning: '#FBBF24',
 };
 
+/**
+ * Colour roles, so every screen uses colour the same way: the brand pink is the one
+ * primary action, green means saved or done, amber means waiting or needs a look, red
+ * is only for errors and deleting, and neutrals carry everything secondary.
+ */
+export const roles = {
+  primary: colors.accent,
+  onPrimary: '#0B0B10',
+  success: colors.success,
+  pending: colors.warning,
+  error: colors.danger,
+  neutral: colors.textDim,
+};
+
 export const brand: [string, string] = ['#FF6B8B', '#FFB547'];
 
 export const modes = {

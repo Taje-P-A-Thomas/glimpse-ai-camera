@@ -18,13 +18,19 @@ export class HostedError extends Error {
   }
 }
 
-export async function analyseHosted(mode: Mode, base64: string, mediaType: 'image/jpeg' | 'image/png') {
+/** `token` (when signed in) lets the server count the scan against the account's own daily limit too. */
+export async function analyseHosted(
+  mode: Mode,
+  base64: string,
+  mediaType: 'image/jpeg' | 'image/png',
+  token?: string | null,
+) {
   if (base64.length > 1_400_000) throw new HostedError('failed', 'That photo is too large. Try a smaller one.');
   let res: Response;
   try {
     res = await fetch('/api/analyze', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: { 'Content-Type': 'application/json', ...(token ? { Authorization: `Bearer ${token}` } : {}) },
       body: JSON.stringify({ mode, image: base64, mediaType }),
     });
   } catch {
@@ -32,10 +38,15 @@ export async function analyseHosted(mode: Mode, base64: string, mediaType: 'imag
   }
   const data = await res.json().catch(() => ({}));
   if (res.ok && data.result) return { result: data.result, remaining: Number(data.remaining ?? 0) };
+  if (res.status === 429 && data.error === 'limit' && data.scope === 'everyone')
+    throw new HostedError(
+      'limit',
+      "Today's free scans for everyone are used up. Here's a sample instead, or add your own Claude API key in Settings.",
+    );
   if (res.status === 429 && data.error === 'limit')
     throw new HostedError(
       'limit',
-      `You've used today's ${HOSTED_PER_DAY} free scans on the web. Here's a sample instead, or add your own Claude API key in Settings for unlimited scans.`,
+      `You've used today's ${HOSTED_PER_DAY} free scans${data.scope === 'account' ? ' on your account' : ' on the web'}. Here's a sample instead, or add your own Claude API key in Settings for unlimited scans.`,
     );
   if (res.status === 429)
     throw new HostedError('busy', 'Glimpse is busy right now. Here is a sample while you wait a moment.');

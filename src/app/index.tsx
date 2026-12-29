@@ -7,6 +7,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { sampleResults, samples } from '../lib/demo';
 import { HOSTED_PER_DAY, hostedAvailable } from '../lib/hosted';
 import { listLabel } from '../lib/format';
+import { useAccount } from '../lib/account';
 import { useGlimpse } from '../lib/store';
 import { brand, colors, modes } from '../lib/theme';
 import type { Mode, Scan } from '../lib/types';
@@ -17,6 +18,7 @@ import { Image as RNImage } from 'react-native';
 export default function Home() {
   const router = useRouter();
   const { apiKey, scans, addScan } = useGlimpse();
+  const { session } = useAccount();
 
   const openSample = (id: string) => {
     const sample = samples.find((x) => x.id === id)!;
@@ -41,9 +43,19 @@ export default function Home() {
             <RNImage source={require('../../assets/logo.png')} style={styles.logo} accessibilityLabel="Glimpse logo" />
             <Text style={styles.brand}>Glimpse</Text>
           </View>
-          <Pressable onPress={() => router.push('/settings')} style={styles.iconBtn} accessibilityLabel="Settings">
-            <Ionicons name="settings-outline" size={20} color={colors.text} />
-          </Pressable>
+          <View style={{ flexDirection: 'row', gap: 10 }}>
+            <Pressable
+              onPress={() => router.push('/account')}
+              style={styles.iconBtn}
+              accessibilityRole="button"
+              accessibilityLabel={session ? 'Your account' : 'Sign in'}
+            >
+              <Ionicons name={session ? 'person-circle-outline' : 'log-in-outline'} size={21} color={colors.text} />
+            </Pressable>
+            <Pressable onPress={() => router.push('/settings')} style={styles.iconBtn} accessibilityLabel="Settings">
+              <Ionicons name="settings-outline" size={20} color={colors.text} />
+            </Pressable>
+          </View>
         </View>
         <Text style={styles.h1}>Point your camera.{'\n'}Claude explains it.</Text>
 
@@ -107,7 +119,20 @@ export default function Home() {
           ))}
         </ScrollView>
 
-        {scans.length > 0 && <Text style={styles.section}>Recent</Text>}
+        {scans.length > 0 && (
+          <View style={styles.sectionRow}>
+            <Text style={[styles.section, { marginBottom: 0 }]}>Recent</Text>
+            <Pressable
+              onPress={() => router.push('/history')}
+              style={styles.seeAll}
+              accessibilityRole="button"
+              accessibilityLabel="Search all your scans"
+            >
+              <Ionicons name="search" size={14} color={colors.accent} />
+              <Text style={styles.seeAllText}>{session ? 'All scans' : 'Search'}</Text>
+            </Pressable>
+          </View>
+        )}
         {scans.map((s) => {
           const sample = s.sample ? samples.find((x) => x.id === s.sample) : undefined;
           return (
@@ -148,9 +173,9 @@ const styles = StyleSheet.create({
   logo: { width: 40, height: 40, borderRadius: 16, alignItems: 'center', justifyContent: 'center' },
   brand: { color: colors.text, fontSize: 22, fontWeight: '900', letterSpacing: -0.3 },
   iconBtn: {
-    width: 42,
-    height: 42,
-    borderRadius: 21,
+    width: 44,
+    height: 44,
+    borderRadius: 22,
     backgroundColor: colors.surface,
     alignItems: 'center',
     justifyContent: 'center',
@@ -206,6 +231,15 @@ const styles = StyleSheet.create({
   sampleLabel: { position: 'absolute', left: 12, bottom: 12, flexDirection: 'row', alignItems: 'center', gap: 6 },
   sampleText: { color: '#fff', fontWeight: '700', fontSize: 14 },
   row: { flexDirection: 'row', alignItems: 'center', padding: 8, borderRadius: 19 },
+  sectionRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    marginTop: 22,
+    marginBottom: 8,
+  },
+  seeAll: { flexDirection: 'row', alignItems: 'center', gap: 6, minHeight: 44, paddingHorizontal: 8 },
+  seeAllText: { color: colors.accent, fontWeight: '800', fontSize: 13 },
   thumb: { width: 52, height: 52, borderRadius: 14, backgroundColor: colors.surface2 },
   rowTitle: { color: colors.text, fontWeight: '700', fontSize: 15 },
   rowSub: { color: colors.textMuted, fontSize: 12, marginTop: 2 },

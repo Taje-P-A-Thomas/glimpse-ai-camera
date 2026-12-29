@@ -12,6 +12,7 @@ import { analyse, friendlyError } from '../../lib/claude';
 import { prepare } from '../../lib/image';
 import { analyseHosted, HostedError, hostedAvailable } from '../../lib/hosted';
 import { sampleResults, samples } from '../../lib/demo';
+import { useAccount } from '../../lib/account';
 import { useGlimpse } from '../../lib/store';
 import { brand, colors, modes } from '../../lib/theme';
 import type { Mode, Scan } from '../../lib/types';
@@ -29,6 +30,7 @@ export default function ScanScreen() {
   const router = useRouter();
   const insets = useSafeAreaInsets();
   const { apiKey, addScan } = useGlimpse();
+  const { session } = useAccount();
   const [perm, requestPerm] = useCameraPermissions();
   const cam = useRef<CameraView>(null);
   const [torch, setTorch] = useState(false);
@@ -62,7 +64,7 @@ export default function ScanScreen() {
       const img = apiKey ? await prepare(uri, width) : await prepare(uri, width, 1024, 0.7);
       const result = apiKey
         ? await analyse(apiKey, mode, img.base64, img.mediaType)
-        : (await analyseHosted(mode, img.base64, img.mediaType)).result;
+        : (await analyseHosted(mode, img.base64, img.mediaType, session?.token)).result;
       const id = 's' + Date.now().toString(36);
       addScan(
         { id, mode, imageUri: img.thumb, createdAt: Date.now(), result, followUps: [] },

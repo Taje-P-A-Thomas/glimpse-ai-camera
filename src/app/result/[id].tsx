@@ -35,8 +35,8 @@ export default function Result() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const router = useRouter();
   const insets = useSafeAreaInsets();
-  const { scans, apiKey, addFollowUp, removeScan, imageFor, rememberImage } = useGlimpse();
-  const scan = scans.find((s) => s.id === id);
+  const { findScan, apiKey, addFollowUp, removeScan, imageFor, rememberImage } = useGlimpse();
+  const scan = findScan(id);
   const [q, setQ] = useState('');
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState('');
@@ -125,6 +125,14 @@ export default function Result() {
               <Ionicons name="chevron-back" size={24} color="#fff" />
             </Pressable>
             <View style={{ flexDirection: 'row', gap: 10 }}>
+              <Pressable
+                onPress={() => router.push(`/export/${scan.id}`)}
+                style={styles.round}
+                accessibilityRole="button"
+                accessibilityLabel="Export as text"
+              >
+                <Ionicons name="document-text-outline" size={21} color="#fff" />
+              </Pressable>
               <Pressable onPress={share} style={styles.round} accessibilityLabel="Share">
                 <Ionicons name="share-outline" size={22} color="#fff" />
               </Pressable>

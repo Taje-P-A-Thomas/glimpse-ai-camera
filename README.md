@@ -3,7 +3,7 @@
 ![CI](https://github.com/Taje-P-A-Thomas/glimpse-ai-camera/actions/workflows/ci.yml/badge.svg)
 
 Point your phone at a **receipt, a menu or a plant** and Claude explains it: line items and bill splitting, translated dishes with dietary flags, or the plant's name, health and care guide. One React Native codebase for **Android, iPhone and web**.
-Concept project by **Taje Thomas**. Bundled sample photos (made-up businesses) work without an API key.
+Concept project by **Taje Thomas**. Bundled sample photos (made-up businesses) work without an API key. Sign in (or tap **Try the demo account**) and every scan is saved to your account on Glimpse's own server, with search, filters and text export.
 
 | Home | Receipt | Menu | Plant |
 |---|---|---|---|
@@ -21,6 +21,12 @@ Concept project by **Taje Thomas**. Bundled sample photos (made-up businesses) w
 - **Follow-up questions** about the same photo ("Which dishes are mild for kids?")
 - Scanning animation, haptics, history of recent scans with thumbnails, share and delete
 - **Samples** with pre-computed results so anyone can try it without a key
+- **Accounts**: email and password sign-up and sign-in, or one tap into a **private demo account** that starts with the three samples and is removed after a day. Sessions last 30 days.
+- **Saved history on the server**: each scan's AI result JSON, follow-up questions and a small thumbnail (about 100 KB at most, or no image), up to 200 per account. Works offline: changes wait on the phone and save when the server is back.
+- **Search and filter** the whole history (merchants, items, dishes, plant names) by type, 20 a page
+- **Export as text**: any scan as plain text to copy or download, made on the device, with nothing shared or sent
+- **Daily limits in Postgres**: the free web scans are counted across every server instance, per visitor and per signed-in account (5 a day each, 60 a day for everyone); the in-memory limits still apply on top, so there are never more paid AI calls than before
+- **Owner view**: hosted scans and limit hits per day (14 days), today's use against the daily ceiling, saved scans by type, accounts; read-only for demo accounts
 
 ## How it uses Claude
 - Official TypeScript SDK (`@anthropic-ai/sdk`) on the device, model `claude-opus-5-5`
@@ -36,7 +42,9 @@ Concept project by **Taje Thomas**. Bundled sample photos (made-up businesses) w
 | Navigation | Expo Router (stack with full-screen camera and modal settings) |
 | AI | Claude via @anthropic-ai/sdk, JSON-schema structured outputs, vision |
 | Native APIs | expo-camera, expo-image-picker, expo-image-manipulator, expo-secure-store, expo-haptics |
-| Storage | AsyncStorage (scan history), SecureStore (API key) |
+| Storage | AsyncStorage (recent scans and the upload outbox), SecureStore (API key) |
+| Server | Vercel functions (`api/`, `server/`, plain JS with JSDoc), `pg` driver, Postgres on Neon |
+| Security | scrypt passwords with per-user salts, hashed 30-day session tokens, per-IP rate limit, account-scoped queries, hashed IPs in the usage log |
 | Builds | GitHub Actions APK workflow, EAS profiles, static web export |
 
 ## Architecture
@@ -45,9 +53,67 @@ Home ──► Scan (camera / library) ──► prepare(): resize + base64
                                        │
                                        ▼
                      analyse(mode) ── Claude (image + mode prompt + JSON schema)
-                                       │  typed result
+                                       │  typed result          (web without a key: POST /api/analyze)
                                        ▼
                      Result: ReceiptView | MenuView | PlantView  ──► askAbout() follow-ups
+                                       │
+                                       ▼  signed in: saved through an outbox (offline-first)
+ App (phone or web) ── HTTPS, Bearer token ──► api/auth.js     sign-up, sign-in, demo, sign-out
+   src/lib/api.ts                              api/scans.js    list, search, save, delete
+                                               api/analyze.js  hosted AI scans + daily limits
+                                               api/admin.js    owner view
+                                               api/health.js   database there? free scans left
+                                                     │  server/*.js (pg pool, rules, SQL)
+                                                     ▼
+                                               Postgres (Neon)
+```
+- The web app calls its own site (`/api/...`); the phone apps call the live site, https://glimpse-ai-camera.vercel.app.
+- Every call has a timeout. If the server can't be reached or has no database (503), Glimpse keeps working: history stays on the phone and the badge says so.
+
+## Data model (Postgres)
+| Table | What it holds |
+|---|---|
+| `users` | email (unique), name, scrypt password hash + per-user salt, role (`member`, `admin`, `demo`) |
+| `sessions` | SHA-256 hash of each sign-in token (never the token), user, 30-day expiry |
+| `auth_attempts` | sign-in, sign-up and demo attempts per IP, for the rate limit (10 per 10 minutes for sign-in and sign-up) |
+| `scans` | per account: id, type, title, result (JSONB), thumbnail (data URI, about 100 KB at most, or none), sample id, follow-ups, time, search words |
+| `analyze_calls` | one row per hosted scan attempt: day, hashed IP, account, type, outcome (`pending`, `ok`, `refused`, `failed`, `limit`) and which limit was hit; kept 60 days |
+
+Tables are created on first use (`CREATE TABLE IF NOT EXISTS`, under an advisory lock). All SQL is parameterised; every scan query is scoped to the signed-in account.
+
+## API
+| Method and path | Who | What |
+|---|---|---|
+| `GET /api/health` | anyone | `{ ok, database, freeScansLeft }`, 503 without a database |
+| `POST /api/auth` `{action:'signup', email, password, name?}` | anyone | new account and session (201) |
+| `POST /api/auth` `{action:'signin', email, password}` | anyone | session |
+| `POST /api/auth` `{action:'demo'}` | anyone | a private demo account with the sample scans |
+| `POST /api/auth` `{action:'signout'}` / `GET /api/auth` | signed in | end this session / the account |
+| `GET /api/scans?q=&mode=&cursor=` | signed in | newest first, 20 a page: `{ scans, nextCursor }` |
+| `GET /api/scans?id=` | signed in | one scan |
+| `POST /api/scans` `{scan}` | signed in | save or update (follow-ups); `{ thumbSaved, thumbDropped }` |
+| `DELETE /api/scans?id=` | signed in | `{ deleted }` |
+| `POST /api/analyze` `{mode, image, mediaType}` | anyone (web) | Claude's JSON result and scans left; 429 `{error:'limit', scope}` past a limit |
+| `GET /api/admin` | admin (demo read-only) | scans and limit hits per day, today's use, saved scans, accounts |
+
+Errors come back as `{ error, code }` with a plain-language message.
+
+## Environment variables (Vercel)
+| Name | Needed | What |
+|---|---|---|
+| `ANTHROPIC_API_KEY` | for hosted web scans | without it, web visitors get the samples |
+| `DATABASE_URL` | for accounts, history and shared limits | Postgres connection string (Neon); without it those answer 503 and the app keeps history on the phone |
+| `ADMIN_EMAILS` | optional | comma-separated emails that become `admin` (the owner view) when they sign up or sign in |
+
+## Project layout
+```
+api/        Vercel functions: analyze (hosted AI scans), auth, scans, admin, health
+server/     db.js (pool, schema on first use), schema.js, auth.js, scans.js (rules, search), limits.js, admin.js, http.js
+src/app/    screens: index, scan/[mode], result/[id], settings, account, history, admin, export/[id]
+src/lib/    claude.ts, hosted.ts, store.tsx (recent scans + outbox), outbox.ts, account.tsx, api.ts, history.ts,
+            export.ts (scan as text), search.ts, samples.json (shared with the server), spec.json (prompts + schemas)
+scripts/    dev-server.cjs (the web app and the API on one local address)
+tests/      node:test suites; the database ones use TEST_DATABASE_URL
 ```
 
 ## Run it
@@ -57,6 +123,17 @@ npx expo start          # Expo Go on Android or iPhone
 npx expo start --web
 ```
 Then open **Settings** and paste a Claude API key (from the Claude Console) to scan your own photos.
+
+### The whole stack on your computer
+With Postgres running locally:
+```bash
+npx expo export -p web
+DATABASE_URL=postgres://postgres:pg@localhost:5432/glimpse_ai_camera npm run dev:server   # http://localhost:3000
+```
+The dev server serves the exported web app and the functions in `api/` on one address, like Vercel does.
+
+## Colour roles
+The palette is unchanged; colour now means the same thing everywhere (`roles` in `src/lib/theme.ts`): the **brand pink** is the one primary action, **green** is saved or done, **amber** is waiting or needs a look (changes waiting to save, offline, limit hits, plants that are toxic to pets), **red** is only for errors and deleting, and neutrals carry everything secondary.
 
 ## Installable builds
 - **Android APK**: `.github/workflows/android-apk.yml` builds one on every push to `main` (see the `latest-apk` release).
@@ -108,8 +185,9 @@ eas build -p ios --profile preview
 `eas build` asks you to sign in to your Apple developer account and creates the certificates. When the build finishes, open its link on the iPhone to install. For TestFlight or the App Store, use `--profile production` and then `eas submit -p ios`.
 
 ## Checks
-`npm test` runs the unit tests, `npm run lint` and `npm run format:check` run ESLint and Prettier, and `npm run typecheck` runs TypeScript.
-GitHub Actions runs all four on every push to main (the CI badge above).
+`npm test` runs the unit tests, `npm run lint` and `npm run format:check` run ESLint and Prettier, `npm run typecheck` runs TypeScript, and `npm run build:web` builds the web app.
+The server tests (accounts, rate limit, demo sandboxes, saved history, search, paging, account isolation, thumbnail size, daily limits, owner view) need a Postgres: `TEST_DATABASE_URL=postgres://postgres:pg@localhost:5432/glimpse_ai_camera npm test`. Without it they are skipped.
+GitHub Actions runs all of this on every push to main, with a Postgres service for the server tests (the CI badge above).
 
 ## Licence
 

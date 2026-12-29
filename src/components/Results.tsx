@@ -173,7 +173,7 @@ export function PlantView({ r }: { r: PlantResult }) {
         ))}
       </View>
       <View style={[styles.card, { flexDirection: 'row', gap: 10, alignItems: 'center' }]}>
-        <Ionicons name="paw" size={20} color={r.toxic_to_pets ? colors.danger : colors.success} />
+        <Ionicons name="paw" size={20} color={r.toxic_to_pets ? colors.warning : colors.success} />
         <Text style={[styles.body, { marginTop: 0, flex: 1 }]}>
           {r.toxic_to_pets
             ? 'Toxic to cats and dogs if chewed. Keep it out of reach.'
