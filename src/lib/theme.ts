@@ -9,7 +9,8 @@ export const colors = {
   accent: '#FF6B8B',
   accent2: '#FFB547',
   success: '#34D399',
-  danger: '#F87171',
+  /** Error red, kept clearly apart from the brand pink and AA (4.5:1+) on every dark surface. */
+  danger: '#F2453D',
   warning: '#FBBF24',
 };
 

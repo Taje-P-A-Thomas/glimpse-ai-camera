@@ -54,6 +54,6 @@ const styles = StyleSheet.create({
   },
   primary: { backgroundColor: roles.primary },
   quiet: { backgroundColor: colors.surface2, borderWidth: 1, borderColor: colors.border },
-  danger: { borderWidth: 1, borderColor: '#F8717166' },
+  danger: { borderWidth: 1, borderColor: '#F2453D80' },
   text: { fontWeight: '800', fontSize: 15 },
 });

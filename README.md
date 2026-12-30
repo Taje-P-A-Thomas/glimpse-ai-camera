@@ -133,7 +133,7 @@ DATABASE_URL=postgres://postgres:pg@localhost:5432/glimpse_ai_camera npm run dev
 The dev server serves the exported web app and the functions in `api/` on one address, like Vercel does.
 
 ## Colour roles
-The palette is unchanged; colour now means the same thing everywhere (`roles` in `src/lib/theme.ts`): the **brand pink** is the one primary action, **green** is saved or done, **amber** is waiting or needs a look (changes waiting to save, offline, limit hits, plants that are toxic to pets), **red** is only for errors and deleting, and neutrals carry everything secondary.
+The brand palette is unchanged apart from the error red, which is now a deeper `#F2453D` (was `#F87171`) so errors never read as the brand pink; it still passes 4.5:1 on every dark surface. Colour means the same thing everywhere (`roles` in `src/lib/theme.ts`): the **brand pink** is the one primary action, **green** is saved or done, **amber** is waiting or needs a look (changes waiting to save, offline, limit hits, plants that are toxic to pets), **red** is only for errors and deleting, and neutrals carry everything secondary.
 
 ## Installable builds
 - **Android APK**: `.github/workflows/android-apk.yml` builds one on every push to `main` (see the `latest-apk` release).
