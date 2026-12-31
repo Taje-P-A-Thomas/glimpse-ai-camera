@@ -5,6 +5,22 @@
 Point your phone at a **receipt, a menu or a plant** and Claude explains it: line items and bill splitting, translated dishes with dietary flags, or the plant's name, health and care guide. One React Native codebase for **Android, iPhone and web**.
 Concept project by **Taje Thomas**. Bundled sample photos (made-up businesses) work without an API key. Sign in (or tap **Try the demo account**) and every scan is saved to your account on Glimpse's own server, with search, filters and text export.
 
+## Screenshots
+
+From the live web version, December 2026.
+
+| Home | Menu result |
+|---|---|
+| ![Home: scan a receipt, menu or plant, or try a sample](docs/screenshots/home.jpg) | ![Menu result: translated dishes with dietary tags and a pick from Claude](docs/screenshots/menu-result.jpg) |
+| Home: scan a receipt, menu or plant, or try a sample | Menu result: translated dishes with dietary tags and a pick from Claude |
+
+| Sign in | Owner view |
+|---|---|
+| ![Account: keep every scan with a free account or a private demo](docs/screenshots/sign-in.jpg) | ![Owner view (read-only demo): free AI scans used, limit hits and saved scans](docs/screenshots/owner-view.jpg) |
+| Account: keep every scan with a free account or a private demo | Owner view (read-only demo): free AI scans used, limit hits and saved scans |
+
+On a phone:
+
 | Home | Receipt | Menu | Plant |
 |---|---|---|---|
 | ![Home](docs/screenshots/01-home.png) | ![Receipt](docs/screenshots/02-receipt.png) | ![Menu](docs/screenshots/03-menu.png) | ![Plant](docs/screenshots/04-plant.png) |
