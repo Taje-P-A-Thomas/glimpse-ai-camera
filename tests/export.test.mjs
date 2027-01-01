@@ -23,7 +23,7 @@ describe('text export (made on the device)', () => {
     assert.match(text, /1 × Oat milk latte {2}\$5\.40/);
     assert.match(text, /Total: \$40\.54/);
     assert.match(text, /Q: Tip\?\n {2}A: \$5\.00/);
-    assert.match(text, /Glimpse \(concept app by Taje Thomas\)$/);
+    assert.match(text, /Glimpse \(concept app · Designed and Developed by Tajé Pierre André Thomas\)$/);
   });
 
   it('writes menus and plants', () => {

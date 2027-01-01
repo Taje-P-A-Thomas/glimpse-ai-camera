@@ -3,7 +3,7 @@
 ![CI](https://github.com/Taje-P-A-Thomas/glimpse-ai-camera/actions/workflows/ci.yml/badge.svg)
 
 Point your phone at a **receipt, a menu or a plant** and Claude explains it: line items and bill splitting, translated dishes with dietary flags, or the plant's name, health and care guide. One React Native codebase for **Android, iPhone and web**.
-Concept project by **Taje Thomas**. Bundled sample photos (made-up businesses) work without an API key. Sign in (or tap **Try the demo account**) and every scan is saved to your account on Glimpse's own server, with search, filters and text export.
+Concept project. Designed and Developed by Tajé Pierre André Thomas. Bundled sample photos (made-up businesses) work without an API key. Sign in (or tap **Try the demo account**) and every scan is saved to your account on Glimpse's own server, with search, filters and text export.
 
 ## Screenshots
 

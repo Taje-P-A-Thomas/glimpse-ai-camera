@@ -103,7 +103,7 @@ export default function Settings() {
             text="For a public app, the key would live on a small server instead of the phone."
           />
         </View>
-        <Text style={styles.foot}>Glimpse is a concept app by Taje Thomas.</Text>
+        <Text style={styles.foot}>Glimpse is a concept app. Designed and Developed by Tajé Pierre André Thomas.</Text>
       </ScrollView>
     </SafeAreaView>
   );

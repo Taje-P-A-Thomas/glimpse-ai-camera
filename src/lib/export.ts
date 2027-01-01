@@ -71,7 +71,13 @@ export function scanToText(scan: Scan) {
   const qa = scan.followUps.length
     ? ['', 'Questions:', ...scan.followUps.flatMap((f) => [`  Q: ${f.q}`, `  A: ${f.a}`])]
     : [];
-  return [...head, ...body, ...qa, '', '— Glimpse (concept app by Taje Thomas)'].join('\n');
+  return [
+    ...head,
+    ...body,
+    ...qa,
+    '',
+    '— Glimpse (concept app · Designed and Developed by Tajé Pierre André Thomas)',
+  ].join('\n');
 }
 
 /** A safe file name for the text export, like "glimpse-brew-lab-cafe.txt". */

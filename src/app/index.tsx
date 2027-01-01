@@ -161,7 +161,9 @@ export default function Home() {
             </Pressable>
           );
         })}
-        <Text style={styles.foot}>Concept app by Taje Thomas · powered by Claude</Text>
+        <Text style={styles.foot}>
+          Concept app · Designed and Developed by Tajé Pierre André Thomas · powered by Claude
+        </Text>
       </ScrollView>
     </SafeAreaView>
   );

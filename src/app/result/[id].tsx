@@ -94,7 +94,9 @@ export default function Result() {
   };
 
   const share = () =>
-    Share.share({ message: `${scanTitle(scan)}\n\nScanned with Glimpse (concept app by Taje Thomas)` });
+    Share.share({
+      message: `${scanTitle(scan)}\n\nScanned with Glimpse (concept app · Designed and Developed by Tajé Pierre André Thomas)`,
+    });
 
   return (
     <KeyboardAvoidingView style={{ flex: 1, backgroundColor: colors.bg }} behavior="padding">
